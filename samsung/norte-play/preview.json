@@ -6,10 +6,42 @@
       "title_display_mode": "AlwaysOn",
       "subtitle_display_mode": "AlwaysOn",
       "tiles": [
-        {"title": "Ao Vivo", "subtitle": "TV ao vivo do seu provedor", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/ao-vivo.jpg", "action_data": "{\"section\": \"live\"}", "is_playable": false, "position": 0},
-        {"title": "Filmes", "subtitle": "Filmes do seu provedor", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/filmes.jpg", "action_data": "{\"section\": \"vod\"}", "is_playable": false, "position": 1},
-        {"title": "Séries", "subtitle": "Séries do seu provedor", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/series.jpg", "action_data": "{\"section\": \"series\"}", "is_playable": false, "position": 2},
-        {"title": "Esportes", "subtitle": "Guia de esportes", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/esportes.jpg", "action_data": "{\"section\": \"sports\"}", "is_playable": false, "position": 3}
+        {
+          "title": "Canais",
+          "subtitle": "TV ao vivo do seu provedor",
+          "image_ratio": "16by9",
+          "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/canais.jpg",
+          "action_data": "{\"section\": \"live\"}",
+          "is_playable": false,
+          "position": 0
+        },
+        {
+          "title": "Filmes",
+          "subtitle": "Filmes do seu provedor",
+          "image_ratio": "16by9",
+          "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/filmes.jpg",
+          "action_data": "{\"section\": \"vod\"}",
+          "is_playable": false,
+          "position": 1
+        },
+        {
+          "title": "Séries",
+          "subtitle": "Séries do seu provedor",
+          "image_ratio": "16by9",
+          "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/series.jpg",
+          "action_data": "{\"section\": \"series\"}",
+          "is_playable": false,
+          "position": 2
+        },
+        {
+          "title": "Favoritos",
+          "subtitle": "Seus canais e filmes favoritos",
+          "image_ratio": "16by9",
+          "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-play/favoritos.jpg",
+          "action_data": "{\"section\": \"fav\"}",
+          "is_playable": false,
+          "position": 3
+        }
       ]
     }
   ]
