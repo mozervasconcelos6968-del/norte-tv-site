@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel Norte Play</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="theme-color" content="#02040A">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Arial,sans-serif;background:#02040A;color:#fff;padding:20px}
   .wrap{max-width:980px;margin:0 auto}
   h1{font-size:30px;margin:10px 0 4px} h1 span{color:#00CFFF}
+  .logo{width:min(440px,100%);height:auto;display:block;margin:6px 0 2px}
   .sub{color:#9FC7E8;margin-bottom:20px}
   .card{background:#0A1428;border:2px solid #144A7A;border-radius:16px;padding:20px;margin-bottom:18px}
   .card h2{font-size:20px;margin-bottom:14px;color:#00CFFF}
@@ -30,7 +34,8 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>NORTE <span>PLAY</span> — Painel</h1>
+  <img class="logo" src="logo.png" alt="Norte Play — by Norte Coders">
+  <h1>Painel <span>Norte Play</span></h1>
   <p class="sub">Painel separado do Norte Play: dono cadastra revenda mensal, revenda cadastra cliente final.</p>
   <div id="msg" class="msg"></div>
 
@@ -38,7 +43,7 @@
     <h2>Entrar</h2>
     <label>E-mail</label><input id="email" type="email" autocomplete="username">
     <label>Senha</label><input id="password" type="password" autocomplete="current-password">
-    <button id="btn-login">Entrar</button>
+    <button id="btn-login">Entrar</button> <button id="btn-forgot" class="ghost">Esqueci a senha</button>
   </div>
 
   <div id="app" style="display:none">
@@ -72,7 +77,7 @@
     <div class="card" id="brand-card" style="display:none">
       <h2>Minha marca no aplicativo</h2>
       <label>Nome da marca</label><input id="b-name">
-      <label>URL da logo (opcional)</label><input id="b-logo">
+      <p class="muted" style="margin-top:8px">A logo e o ícone do Norte Play são fixos (marca Norte Coders) e não podem ser alterados.</p>
       <button id="btn-brand">Salvar marca</button>
     </div>
 
@@ -93,7 +98,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://pqmozmtdzljyqgupyevn.supabase.co';
-const SUPABASE_ANON_KEY='';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxbW96bXRkemxqeXFndXB5ZXZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NzgwMTUsImV4cCI6MjExMjQ1NDAxNX0.IwYG8i7w2eRERr46HL2ReGPhqKA_zhCu6iwIH-0ZqsQ';
 const OWNER='mozervasconcelos6968@gmail.com';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
@@ -123,7 +128,7 @@ async function load(){
   $('brand-card').style.display=isOwner?'none':'block';
   $('clients-card').style.display=isOwner?'none':'block';
   if(isOwner){await loadPrice();await loadResellers();}
-  else{$('b-name').value=row.brand_name||'';$('b-logo').value=row.logo_url||'';await loadClients();}
+  else{$('b-name').value=row.brand_name||'';await loadClients();}
 }
 async function loadPrice(){
   const {data}=await sb.from('np_settings').select('*').eq('id',1).maybeSingle();
@@ -159,6 +164,12 @@ $('btn-login').onclick=async()=>{
   if(error){msg('E-mail ou senha incorretos.',false);return;}
   msg('Entrou ✅',true);load();
 };
+$('btn-forgot').onclick=async()=>{
+  const email=$('email').value.trim();
+  if(!email){msg('Digite seu e-mail primeiro e toque em Esqueci a senha.',false);return;}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+  msg(error?'Não consegui enviar o e-mail de recuperação. Tente de novo.':'Enviamos um e-mail para '+email+'. Abra o link dele para criar uma senha nova.',!error);
+};
 $('btn-logout').onclick=async()=>{await sb.auth.signOut();load();};
 $('btn-price').onclick=async()=>{
   const r=await npAdmin({action:'set_price',monthly_price:$('price').value});
@@ -179,7 +190,7 @@ $('resellers').onclick=async e=>{
   const r=await npAdmin(body);msg(r.message||'Feito.',!!r.ok);loadResellers();
 };
 $('btn-brand').onclick=async()=>{
-  const {error}=await sb.from('np_resellers').update({brand_name:$('b-name').value.trim()||'Norte Play',logo_url:$('b-logo').value.trim()||null}).eq('user_id',me.id);
+  const {error}=await sb.from('np_resellers').update({brand_name:$('b-name').value.trim()||'Norte Play'}).eq('user_id',me.id);
   msg(error?'Não consegui salvar a marca.':'Marca salva ✅ o aplicativo abre com a sua marca pelo login do cliente.',!error);
 };
 $('btn-create-client').onclick=async()=>{
@@ -199,6 +210,14 @@ $('clients').onclick=async e=>{
   }
   loadClients();
 };
+if(location.hash.includes('type=recovery')){
+  sb.auth.onAuthStateChange(async(event)=>{
+    if(event==='PASSWORD_RECOVERY'){
+      const nova=prompt('Digite sua senha nova do painel:');
+      if(nova){const {error}=await sb.auth.updateUser({password:nova});msg(error?'Não consegui trocar a senha.':'Senha trocada ✅ já pode entrar.',!error);load();}
+    }
+  });
+}
 load();
 </script>
 </body>
