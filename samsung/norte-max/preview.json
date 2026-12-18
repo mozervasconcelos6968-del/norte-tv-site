@@ -1,0 +1,16 @@
+{
+  "sections": [
+    {
+      "title": "Norte Max",
+      "position": 0,
+      "title_display_mode": "AlwaysOn",
+      "subtitle_display_mode": "AlwaysOn",
+      "tiles": [
+        {"title": "Canais", "subtitle": "TV ao vivo do seu provedor", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-max/canais.jpg", "action_data": "{\"section\": \"live\"}", "is_playable": false, "position": 0},
+        {"title": "Filmes", "subtitle": "Filmes do seu provedor", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-max/filmes.jpg", "action_data": "{\"section\": \"vod\"}", "is_playable": false, "position": 1},
+        {"title": "Séries", "subtitle": "Séries do seu provedor", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-max/series.jpg", "action_data": "{\"section\": \"series\"}", "is_playable": false, "position": 2},
+        {"title": "Favoritos", "subtitle": "Seus canais e filmes favoritos", "image_ratio": "16by9", "image_url": "https://mozervasconcelos6968-del.github.io/norte-tv-site/samsung/norte-max/favoritos.jpg", "action_data": "{\"section\": \"fav\"}", "is_playable": false, "position": 3}
+      ]
+    }
+  ]
+}
